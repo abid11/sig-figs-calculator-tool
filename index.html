@@ -1,101 +1,116 @@
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CPS Test – Clicks Per Second Test (1, 5, 10, 30, 60s)</title>
-<meta name="description" content="Free CPS test: measure your clicks per second in 1, 5, 10, 30 or 60 seconds. See live CPS, your best score, history and a progress graph.">
-<link rel="canonical" href="https://cps-test-tool.vercel.app/">
-<meta property="og:title" content="CPS Test – Clicks Per Second"><meta property="og:description" content="How fast can you click? Test your CPS in 1 to 60 seconds."><meta property="og:type" content="website"><meta property="og:url" content="https://cps-test-tool.vercel.app/">
-<meta name="robots" content="index,follow"><meta name="theme-color" content="#6d28d9">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖱️</text></svg>">
+<title>Sig Figs Calculator – Significant Figures Counter & Rounding</title>
+<meta name="description" content="Free sig figs calculator: count significant figures in any number and round to a chosen number of sig figs, with rules and worked examples.">
+<link rel="canonical" href="https://sig-figs-calculator-tool.vercel.app/">
+<meta property="og:title" content="Sig Figs Calculator"><meta property="og:description" content="Count and round significant figures instantly, with rules and examples."><meta property="og:type" content="website"><meta property="og:url" content="https://sig-figs-calculator-tool.vercel.app/">
+<meta name="robots" content="index,follow"><meta name="theme-color" content="#1d4ed8">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
 <!-- AdSense-ready: add the AdSense script here after approval; ad slots are marked in the page. -->
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CPS Test","url":"https://cps-test-tool.vercel.app/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Sig Figs Calculator","url":"https://sig-figs-calculator-tool.vercel.app/","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0"}}</script>
 <style>
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f6f5fb;color:#1e1b2e;line-height:1.6}
-a{color:#6d28d9}header{background:#fff;border-bottom:1px solid #e5e0f5;position:sticky;top:0;z-index:5}.wrap{max-width:980px;margin:auto;padding:0 18px}
-nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}nav .logo{font-weight:800;font-size:1.25rem;color:#1e1b2e;text-decoration:none;margin-right:auto}nav a{text-decoration:none;font-weight:600}
-main{padding:34px 0 50px}h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;margin:.2em 0}.sub{font-size:1.1rem;color:#4b4566;max-width:720px}
-.card{background:#fff;border:1px solid #e5e0f5;border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 6px 24px rgba(80,50,160,.07)}
-.btn{background:#6d28d9;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer}.btn.alt{background:#ede9fe;color:#4c1d95}.btn:disabled{opacity:.5}
-.durs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.dur{padding:10px 16px;border-radius:999px;border:2px solid #ddd6fe;background:#fff;font-weight:700;cursor:pointer}.dur.on{background:#6d28d9;color:#fff;border-color:#6d28d9}
-#pad{width:100%;min-height:260px;border:3px dashed #a78bfa;border-radius:18px;background:linear-gradient(160deg,#ede9fe,#fff);font-size:1.5rem;font-weight:800;color:#4c1d95;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation}#pad:active{background:#ddd6fe}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin:16px 0}.stat{background:#f6f5fb;border-radius:14px;padding:14px;text-align:center}.stat b{display:block;font-size:1.7rem;color:#6d28d9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.grid .card{margin:0}canvas{width:100%;height:180px}
-table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #eee;text-align:left}input,textarea,select{width:100%;padding:12px;border:1px solid #cfc6ea;border-radius:12px;font:inherit;margin:6px 0 14px}
-.ad{border:1px dashed #c9c2e0;color:#8a84a3;text-align:center;padding:18px;border-radius:12px;margin:20px 0;font-size:.85rem}footer{background:#1e1b2e;color:#d8d3ee;padding:34px 0;margin-top:20px}footer a{color:#c4b5fd}
-#cookie{position:fixed;left:14px;right:14px;bottom:14px;max-width:640px;margin:auto;background:#fff;border:1px solid #ddd6fe;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:none;z-index:9}
-details{background:#fff;border:1px solid #e5e0f5;border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}@media(max-width:600px){#pad{min-height:220px}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#f3f7ff;color:#131c2e;line-height:1.6}
+a{color:#1d4ed8}header{background:#fff;border-bottom:1px solid #d3e0f8;position:sticky;top:0;z-index:5}.wrap{max-width:980px;margin:auto;padding:0 18px}
+nav{display:flex;align-items:center;gap:18px;padding:14px 0;flex-wrap:wrap}nav .logo{font-weight:800;font-size:1.25rem;color:#131c2e;text-decoration:none;margin-right:auto}nav a{text-decoration:none;font-weight:600}
+main{padding:34px 0 50px}h1{font-size:clamp(1.9rem,5vw,2.9rem);line-height:1.15;margin:.2em 0}.sub{font-size:1.1rem;color:#46587a;max-width:720px}
+.card{background:#fff;border:1px solid #d3e0f8;border-radius:18px;padding:22px;margin:20px 0;box-shadow:0 6px 24px rgba(30,70,180,.07)}
+.btn{background:#1d4ed8;color:#fff;border:0;border-radius:12px;padding:12px 20px;font-size:1rem;font-weight:700;cursor:pointer}.btn.alt{background:#dbeafe;color:#1e3a8a}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.grid .card{margin:0}
+input,textarea,select{width:100%;padding:12px;border:1px solid #aec6f2;border-radius:12px;font:inherit;margin:6px 0 14px}
+.ad{border:1px dashed #b3c6ea;color:#6a7ea3;text-align:center;padding:18px;border-radius:12px;margin:20px 0;font-size:.85rem}footer{background:#131c2e;color:#cbd8f2;padding:34px 0;margin-top:20px}footer a{color:#93c5fd}
+#cookie{position:fixed;left:14px;right:14px;bottom:14px;max-width:640px;margin:auto;background:#fff;border:1px solid #aec6f2;border-radius:16px;padding:16px 18px;box-shadow:0 12px 40px rgba(0,0,0,.2);display:none;z-index:9}
+details{background:#fff;border:1px solid #d3e0f8;border-radius:14px;padding:14px 18px;margin:10px 0}summary{font-weight:700;cursor:pointer}
+.controls{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:640px){.controls{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:16px 0}.stat{background:#f3f7ff;border-radius:14px;padding:16px;text-align:center}.stat b{display:block;font-size:1.6rem;color:#1d4ed8;word-break:break-all}
+table{width:100%;border-collapse:collapse}td,th{padding:9px;border-bottom:1px solid #e5edfb;text-align:left}.ex{cursor:pointer}.ex:hover{background:#f3f7ff}
 </style></head><body>
-<header><div class="wrap"><nav><a class="logo" href="/">🖱️ CPS Test</a><a href="/">Test</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav></div></header>
+<header><div class="wrap"><nav><a class="logo" href="/">🔢 Sig Figs Calculator</a><a href="/">Calculator</a><a href="/blog">Blog</a><a href="/about">About</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a></nav></div></header>
 <main class="wrap" id="app">
-<h1>CPS Test — How Fast Can You Click?</h1>
-<p class="sub">Measure your clicks per second (CPS) in 1, 5, 10, 30 or 60 seconds. Click the pad to start the timer, keep clicking until it ends, then compare your score with your history graph. Free, no sign-up, works on mobile.</p>
-<section class="card" aria-label="CPS test tool">
-<div class="durs" id="durs"></div>
-<button id="pad">Click here to start!</button>
-<div class="stats"><div class="stat"><b id="time">5.0s</b>Time left</div><div class="stat"><b id="clicks">0</b>Clicks</div><div class="stat"><b id="live">0.00</b>Live CPS</div><div class="stat"><b id="best">–</b>Best CPS</div></div>
-<p id="result" role="status"></p>
-<button class="btn alt" id="reset">Reset test</button> <button class="btn alt" id="clear">Clear history</button>
-<h2>Your history</h2><canvas id="graph" width="900" height="180" aria-label="Graph of past CPS scores"></canvas><div id="hist"><p>No tests yet — your results will appear here.</p></div>
+<h1>Sig Figs Calculator</h1>
+<p class="sub">Count the significant figures in any number and round it to a chosen number of sig figs — instantly, with the rules and worked examples below. Ideal for chemistry, physics and maths homework. Free, no sign-up.</p>
+<section class="card" aria-label="Significant figures calculator">
+<div class="controls"><label>Number<input id="num" value="0.004560" inputmode="decimal" placeholder="e.g. 0.004560 or 1.20e3"></label>
+<label>Round to (sig figs)<select id="target"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select></label></div>
+<div class="stats"><div class="stat"><b id="count">–</b>Significant figures</div><div class="stat"><b id="rounded">–</b>Rounded value</div><div class="stat"><b id="sci">–</b>Scientific notation</div></div>
+<p id="explain" role="status"></p><button class="btn alt" id="copy">Copy result</button> <span id="msg" role="status"></span>
 </section>
 <div class="ad">Advertisement</div>
-<section class="card"><h2>How the CPS test works</h2><ol><li>Choose a duration — 5 or 10 seconds suits most people.</li><li>Click or tap the big pad. Your first click starts the timer.</li><li>Click as fast as you can until the timer reaches zero.</li><li>Your CPS is total clicks divided by the test duration. Results are saved on this device only.</li></ol>
-<h2>What is a good CPS score?</h2><p>Most people score between 5 and 7 CPS with normal clicking. Around 8–10 CPS is fast, and trained players using butterfly or jitter clicking can pass 12 CPS in short bursts. Longer tests (30–60 seconds) usually give lower scores because speed is harder to sustain.</p></section>
+<section class="card"><h2>Significant figures rules</h2><ol>
+<li><strong>Non-zero digits</strong> are always significant. 123 has 3.</li>
+<li><strong>Zeros between non-zero digits</strong> are significant. 1002 has 4.</li>
+<li><strong>Leading zeros</strong> are never significant. 0.0045 has 2.</li>
+<li><strong>Trailing zeros after a decimal point</strong> are significant. 2.500 has 4.</li>
+<li><strong>Trailing zeros in a whole number</strong> without a decimal point are usually not significant. 1500 typically has 2 — write 1.500 × 10³ to show 4.</li>
+<li><strong>Exact numbers</strong> (counts and definitions) have unlimited sig figs.</li></ol>
+<h2>Worked examples — tap to try</h2>
+<table><tr><th>Number</th><th>Sig figs</th><th>Why</th></tr>
+<tr class="ex" data-v="0.004560"><td>0.004560</td><td>4</td><td>Leading zeros do not count; trailing zero after decimal does</td></tr>
+<tr class="ex" data-v="1002"><td>1002</td><td>4</td><td>Zeros between non-zero digits count</td></tr>
+<tr class="ex" data-v="1500"><td>1500</td><td>2</td><td>Trailing zeros without decimal point are placeholders</td></tr>
+<tr class="ex" data-v="1500."><td>1500.</td><td>4</td><td>The decimal point makes trailing zeros significant</td></tr>
+<tr class="ex" data-v="2.500"><td>2.500</td><td>4</td><td>Trailing zeros after decimal point count</td></tr>
+<tr class="ex" data-v="0.070"><td>0.070</td><td>2</td><td>7 and the trailing zero count</td></tr>
+<tr class="ex" data-v="1.20e3"><td>1.20 × 10³</td><td>3</td><td>Only the coefficient counts</td></tr></table></section>
 <section><h2>Frequently asked questions</h2>
-<details><summary>Does the first click count?</summary><p>Yes. The first click both starts the timer and counts towards your total.</p></details>
-<details><summary>Can I take the test on my phone?</summary><p>Yes, tapping works the same way. Scores on touchscreens are usually a little lower than with a gaming mouse.</p></details>
-<details><summary>Where is my history stored?</summary><p>Only in your browser on this device (local storage). Clearing your history here removes it completely.</p></details>
-<details><summary>Which duration should I choose?</summary><p>Use 5 seconds for a quick check, 10 seconds for a fair comparison with friends, and 60 seconds to test stamina.</p></details></section>
-<section class="card"><h2>Recommended tools</h2><p>Try our other free tools: <a href="https://spin-the-wheel-tool.vercel.app/">Spin The Wheel</a>, <a href="https://japanese-names-tool.vercel.app/">Japanese Names</a>, <a href="https://font-generator-tool.vercel.app/">Font Generator</a> and <a href="https://sig-figs-calculator-tool.vercel.app/">Sig Figs Calculator</a>.</p><p><small>Disclosure: recommended links may be affiliate or partner links. If you buy through them we may earn a commission at no extra cost to you. Recommendations never affect your test results.</small></p></section>
+<details><summary>How do I round to significant figures?</summary><p>Keep the required digits, look at the next digit, and round up if it is 5 or more. Example: 0.004560 to 2 sig figs is 0.0046.</p></details>
+<details><summary>What is the difference between sig figs and decimal places?</summary><p>Decimal places count digits after the point; sig figs count meaningful digits anywhere. 0.004560 has 6 decimal places but 4 sig figs.</p></details>
+<details><summary>How many sig figs in 1000?</summary><p>Usually 1, unless written as 1000. (4) or 1.000 × 10³ (4). Scientific notation removes the ambiguity.</p></details>
+<details><summary>Do exact numbers limit sig figs?</summary><p>No. Counts (3 apples) and defined conversions (100 cm in a metre) are exact and never limit a result.</p></details></section>
+<section class="card"><h2>Recommended tools</h2><p>Try our other free tools: <a href="https://cps-test-tool.vercel.app/">CPS Test</a>, <a href="https://spin-the-wheel-tool.vercel.app/">Spin The Wheel</a>, <a href="https://japanese-names-tool.vercel.app/">Japanese Names</a> and <a href="https://font-generator-tool.vercel.app/">Font Generator</a>.</p><p><small>Disclosure: recommended links may be affiliate or partner links. If you buy through them we may earn a commission at no extra cost to you.</small></p></section>
 </main>
-<footer><div class="wrap"><p><strong>CPS Test</strong> — a free clicks-per-second tester.</p><p><a href="/blog">Blog</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a></p><p>Contact: <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a></p><p><small>Disclosure: some recommended links may earn us a commission at no extra cost to you.</small></p></div></footer>
-<div id="cookie"><p><strong>We value your privacy.</strong> We use cookies and local storage to remember your scores and, in future, to show ads through Google AdSense. See our <a href="/privacy">Privacy Policy</a>.</p><button class="btn" id="cok">Accept</button> <button class="btn alt" id="cno">Decline</button></div>
+<footer><div class="wrap"><p><strong>Sig Figs Calculator</strong> — count and round significant figures.</p><p><a href="/blog">Blog</a> · <a href="/about">About</a> · <a href="/contact">Contact</a> · <a href="/privacy">Privacy Policy</a></p><p>Contact: <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a></p><p><small>Disclosure: some recommended links may earn us a commission at no extra cost to you.</small></p></div></footer>
+<div id="cookie"><p><strong>We value your privacy.</strong> We use cookies and local storage for preferences and, in future, to show ads through Google AdSense. See our <a href="/privacy">Privacy Policy</a>.</p><button class="btn" id="cok">Accept</button> <button class="btn alt" id="cno">Decline</button></div>
 <script>
-const SITE={name:'CPS Test',base:'https://cps-test-tool.vercel.app',topic:'clicks per second and clicking technique'};
+const SITE={name:'Sig Figs Calculator',base:'https://sig-figs-calculator-tool.vercel.app',topic:'significant figures, rounding and measurement precision'};
 const ARTICLES=[
-['what-is-cps','What Is CPS? Clicks Per Second Explained','CPS means clicks per second: your total clicks divided by the test time.','A 10-second test with 70 clicks gives exactly 7 CPS. Short tests favour bursts, while longer tests measure how well you sustain speed.'],
-['average-cps-score','What Is the Average CPS Score?','Most people click at 5 to 7 CPS; here is how scores compare by level.','Beginners often land near 5 CPS, regular gamers reach 7 to 9, and specialists using advanced techniques can exceed 12 in short tests.'],
-['how-to-improve-cps','How to Improve Your CPS: 9 Practical Tips','Warm up, fix your posture and practise in short daily sessions.','Keep your wrist relaxed, use the fingertip grip, and practise 5-second bursts with rests. Tracking your history graph shows whether changes actually help.'],
-['butterfly-clicking','Butterfly Clicking Explained: Technique and Risks','Alternating two fingers on one button can double your click rate.','Butterfly clicking alternates index and middle fingers so the button registers twice as often. Some games and servers ban it, so check the rules first.'],
-['jitter-clicking','Jitter Clicking: How It Works and Whether It Is Safe','Tensing your arm to vibrate your finger is fast but tiring.','Jitter clicking can reach 10 to 14 CPS but strains the arm and hurts aim. Stop if you feel pain and never practise through discomfort.'],
-['drag-clicking','Drag Clicking Guide for Very High CPS','Dragging a finger across the button creates many rapid clicks.','Drag clicking depends heavily on mouse surface and switch. It suits bridging in Minecraft more than general clicking, and results vary a lot.'],
-['best-mouse-for-cps','What Makes a Mouse Good for CPS Tests?','Light clicks, a grippy surface and low latency all help.','Look for light switches, a shape that fits your hand and a cable or wireless link with low latency. Comfort matters more than headline polling rates.'],
-['cps-for-minecraft-pvp','CPS for Minecraft PvP: How Much Do You Need?','Aim and timing usually matter more than raw click speed.','Many strong players sit between 6 and 10 CPS. Consistent aim, movement and timing beat a higher CPS with poor accuracy.'],
-['1-second-vs-10-second-cps','1-Second vs 10-Second CPS Tests: Which Is Fairer?','Very short tests exaggerate scores; longer ones are more honest.','In 1 second a lucky burst can look huge. A 10-second test averages out the start and finish, giving a score you can compare fairly.'],
-['cps-test-on-mobile','Taking a CPS Test on Mobile: Tips for Tapping Fast','Touchscreens can register fast taps with the right technique.','Use two thumbs alternating, keep the phone on a flat surface, and avoid screen protectors that add friction. Expect slightly lower scores than a mouse.']];
-let dur=5,clicks=0,running=false,endAt=0,timer=null;
+['what-are-significant-figures','What Are Significant Figures? A Clear Introduction','Sig figs show how precise a measurement really is.','Significant figures are the digits that carry meaning in a measurement. They stop answers pretending to be more precise than the data.'],
+['sig-figs-rules','The 6 Significant Figures Rules, Explained Simply','Non-zero digits, trapped zeros, leading and trailing zeros.','Learn the six rules once and counting becomes mechanical: the only tricky case is trailing zeros in whole numbers.'],
+['counting-sig-figs-examples','Counting Sig Figs: 12 Worked Examples','From 0.004560 to 1500. — every case covered.','Work through examples with leading zeros, decimal points and scientific notation until the pattern is automatic.'],
+['rounding-to-significant-figures','Rounding to Significant Figures Step by Step','Keep, look, round — then check place value.','Rounding to sig figs works like decimal rounding, except you count meaningful digits instead of decimal places.'],
+['sig-figs-in-chemistry','Significant Figures in Chemistry Calculations','Moles, concentrations and titration precision.','Chemistry results should match the least precise measurement. Burette readings to 0.05 cm³ set the limit in titrations.'],
+['sig-figs-in-physics','Significant Figures in Physics and Measurements','Why your answer cannot beat your ruler.','A length measured to the nearest millimetre cannot justify six sig figs in a calculated speed.'],
+['zeros-significant-figures','When Are Zeros Significant? The Complete Guide','Leading, trapped and trailing zeros compared.','Leading zeros never count, trapped zeros always count, and trailing zeros count only with a decimal point.'],
+['sig-figs-calculations','Sig Figs in Addition, Multiplication and Division','Two different rules — do not mix them up.','Multiplication uses the fewest sig figs; addition uses the fewest decimal places. Apply the rule at the final step.'],
+['decimal-places-vs-sig-figs','Decimal Places vs Significant Figures','Similar names, different jobs.','Decimal places fix digits after the point; sig figs fix meaningful digits overall. 0.004560 shows the difference clearly.'],
+['sig-figs-practice','Sig Figs Practice Questions with Answers','Test yourself, then check with the calculator.','Practise counting and rounding with mixed examples, including scientific notation and ambiguous trailing zeros.']];
 const $=id=>document.getElementById(id);
-function hist(){try{return JSON.parse(localStorage.getItem('cpsHist')||'[]')}catch(e){return[]}}
-function draw(){
- const h=hist();
- if(h.length){$('best').textContent=Math.max(...h.map(x=>x.cps)).toFixed(2);
-  $('hist').innerHTML='<table><tr><th>Date</th><th>Duration</th><th>Clicks</th><th>CPS</th></tr>'+h.slice(-10).reverse().map(x=>'<tr><td>'+new Date(x.t).toLocaleString('en-GB')+'</td><td>'+x.d+'s</td><td>'+x.c+'</td><td><strong>'+x.cps.toFixed(2)+'</strong></td></tr>').join('')+'</table>';}
- else{$('best').textContent='–';$('hist').innerHTML='<p>No tests yet — your results will appear here.</p>';}
- const cv=$('graph'),g=cv.getContext('2d');g.clearRect(0,0,900,180);g.strokeStyle='#ddd6fe';g.beginPath();g.moveTo(40,10);g.lineTo(40,155);g.lineTo(890,155);g.stroke();
- if(!h.length){g.fillStyle='#8a84a3';g.font='16px system-ui';g.fillText('Your CPS graph will appear after your first test.',60,90);return;}
- const data=h.slice(-20),max=Math.max(10,...data.map(x=>x.cps)),w=820/data.length;
- data.forEach((x,i)=>{const bh=x.cps/max*135;g.fillStyle='#6d28d9';g.fillRect(50+i*w,155-bh,Math.max(8,w-8),bh);g.fillStyle='#4c1d95';g.font='13px system-ui';g.fillText(x.cps.toFixed(1),50+i*w,148-bh);});
+function countSig(raw){
+ let s=raw.trim().replace(/,/g,'').replace(/×10\^?/i,'e').replace(/\s/g,'');
+ if(!/^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/.test(s))return null;
+ let mant=s.split(/[eE]/)[0].replace(/^[+-]/,'');
+ const hasDot=mant.includes('.');
+ let digits=mant.replace('.','');
+ if(/^0+$/.test(digits))return hasDot?Math.max(1,mant.split('.')[1].length):1;
+ digits=digits.replace(/^0+/,'');
+ if(!hasDot)digits=digits.replace(/0+$/,'');
+ return digits.length;
 }
-function reset(){clearInterval(timer);running=false;clicks=0;$('clicks').textContent=0;$('live').textContent='0.00';$('time').textContent=dur.toFixed(1)+'s';$('pad').textContent='Click here to start!';$('result').textContent='';}
-function finish(){running=false;clearInterval(timer);const cps=clicks/dur;$('time').textContent='0.0s';$('live').textContent=cps.toFixed(2);
- $('pad').textContent='Time up! Click to try again';
- const rank=cps>=12?'Outstanding — specialist level!':cps>=10?'Very fast!':cps>=8?'Fast — above average.':cps>=6?'Solid, around average.':'Keep practising — everyone starts somewhere.';
- $('result').innerHTML='<strong>Your score: '+cps.toFixed(2)+' CPS</strong> ('+clicks+' clicks in '+dur+'s). '+rank;
- const h=hist();h.push({t:Date.now(),d:dur,c:clicks,cps:cps});localStorage.setItem('cpsHist',JSON.stringify(h.slice(-100)));draw();}
-function initTool(){
- const box=$('durs');[1,5,10,30,60].forEach(d=>{const b=document.createElement('button');b.className='dur'+(d===dur?' on':'');b.textContent=d+' seconds';b.onclick=()=>{dur=d;[...box.children].forEach(x=>x.classList.remove('on'));b.classList.add('on');reset();};box.appendChild(b);});
- $('pad').addEventListener('pointerdown',e=>{e.preventDefault();
-  if(!running){if(clicks>0){reset();}running=true;endAt=performance.now()+dur*1000;$('pad').textContent='Keep clicking!';$('result').textContent='';
-   timer=setInterval(()=>{const left=Math.max(0,(endAt-performance.now())/1000);$('time').textContent=left.toFixed(1)+'s';const used=dur-left;$('live').textContent=used>0?(clicks/used).toFixed(2):'0.00';if(left<=0)finish();},50);}
-  clicks++;$('clicks').textContent=clicks;});
- $('reset').onclick=reset;$('clear').onclick=()=>{localStorage.removeItem('cpsHist');draw();};reset();draw();
+function formatRounded(value,n){
+ if(value===0)return '0';
+ const p=value.toPrecision(n);
+ if(p.includes('e')||p.includes('E')){const parts=p.split(/[eE]/);const exp=parseInt(parts[1],10);if(exp>=-6&&exp<21)return String(Number(p));return parts[0]+' × 10^'+exp;}
+ return p;
 }
+function calc(){
+ const raw=$('num').value,n=parseInt($('target').value,10),count=countSig(raw);
+ if(count===null){$('count').textContent='–';$('rounded').textContent='–';$('sci').textContent='–';$('explain').textContent='Please enter a valid number, for example 0.004560 or 1.20e3.';return;}
+ const value=Number(raw.trim().replace(/,/g,''));
+ $('count').textContent=count;
+ $('rounded').textContent=formatRounded(value,n);
+ $('sci').textContent=value===0?'0':value.toExponential(n-1).replace('e',' × 10^');
+ $('explain').textContent=raw.trim()+' has '+count+' significant figure'+(count===1?'':'s')+'. Rounded to '+n+' sig fig'+(n===1?'':'s')+' it is '+formatRounded(value,n)+'.';
+}
+function initTool(){$('num').addEventListener('input',calc);$('target').addEventListener('change',calc);
+ document.querySelectorAll('.ex').forEach(r=>r.onclick=()=>{$('num').value=r.dataset.v;calc();window.scrollTo({top:0,behavior:'smooth'});});
+ $('copy').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText($('explain').textContent);$('msg').textContent='Copied.';};calc();}
 function page(title,html){document.title=title+' | '+SITE.name;document.querySelector('link[rel=canonical]').href=SITE.base+location.pathname;$('app').innerHTML=html;window.scrollTo(0,0);}
-function article(a){return '<article class="card"><h1>'+a[1]+'</h1><p><small>By the '+SITE.name+' team · Updated 26 December 2026 · 4 min read</small></p><p class="sub">'+a[2]+'</p><p>'+a[3]+'</p><h2>Why it matters</h2><p>Understanding '+SITE.topic+' helps you set realistic goals and measure progress honestly. Use the free tool on our home page, repeat the same settings each time, and compare like with like rather than chasing one lucky result.</p><h2>Practical steps</h2><ol><li>Start with a short, comfortable session and note your baseline.</li><li>Change one thing at a time — technique, equipment or duration.</li><li>Rest between attempts; tired hands and rushed decisions skew results.</li><li>Review your history after a week and keep what demonstrably helps.</li></ol><h2>Common mistakes</h2><p>The biggest mistake is comparing scores from different conditions. Different durations, devices and rules produce different numbers. Consistency beats intensity, and comfort and safety always come first — stop if anything hurts.</p><h2>Frequently asked questions</h2><details><summary>How often should I practise?</summary><p>Short sessions a few times a week beat one long session. Track results so you can see genuine improvement.</p></details><details><summary>Is this tool free?</summary><p>Yes. Everything on '+SITE.name+' is free, with no sign-up required.</p></details><p><a href="/">← Back to the tool</a> · <a href="/blog">More articles</a></p></article><div class="ad">Advertisement</div>';}
+function article(a){return '<article class="card"><h1>'+a[1]+'</h1><p><small>By the '+SITE.name+' team · Updated 26 December 2026 · 4 min read</small></p><p class="sub">'+a[2]+'</p><p>'+a[3]+'</p><h2>Why it matters</h2><p>Understanding '+SITE.topic+' keeps your answers honest. Use the free calculator on our home page to check your working, then make sure you can explain each step.</p><h2>Practical steps</h2><ol><li>Identify the first non-zero digit — counting starts there.</li><li>Apply the zero rules: leading never, trapped always, trailing only with a decimal point.</li><li>Round only at the final step of a calculation.</li><li>Use scientific notation when trailing zeros would be ambiguous.</li></ol><h2>Common mistakes</h2><p>The biggest mistake is copying every digit from a calculator display. Instruments and measurements limit precision long before arithmetic does.</p><h2>Frequently asked questions</h2><details><summary>How many sig figs should my answer have?</summary><p>For multiplication and division, match the fewest sig figs in your data. For addition and subtraction, match decimal places.</p></details><details><summary>Is this tool free?</summary><p>Yes. Everything on '+SITE.name+' is free, with no sign-up required.</p></details><p><a href="/">← Back to the tool</a> · <a href="/blog">More articles</a></p></article><div class="ad">Advertisement</div>';}
 function route(){
  const p=location.pathname.replace(/\/$/,'')||'/';
  if(p==='/'){initTool();return;}
- if(p==='/blog'){page('Blog','<h1>'+SITE.name+' Blog</h1><p class="sub">Guides and tips about '+SITE.topic+'.</p><div class="grid">'+ARTICLES.map(a=>'<article class="card"><h2><a href="/blog/'+a[0]+'">'+a[1]+'</a></h2><p>'+a[2]+'</p><p><a href="/blog/'+a[0]+'">Read article →</a></p></article>').join('')+'</div>');return;}
+ if(p==='/blog'){page('Blog','<h1>'+SITE.name+' Blog</h1><p class="sub">Guides about '+SITE.topic+'.</p><div class="grid">'+ARTICLES.map(a=>'<article class="card"><h2><a href="/blog/'+a[0]+'">'+a[1]+'</a></h2><p>'+a[2]+'</p><p><a href="/blog/'+a[0]+'">Read article →</a></p></article>').join('')+'</div>');return;}
  if(p.startsWith('/blog/')){const a=ARTICLES.find(x=>x[0]===p.slice(6));if(a){page(a[1],article(a));return;}}
- if(p==='/privacy'){page('Privacy Policy','<article class="card"><h1>Privacy Policy</h1><p>Last updated: 26 December 2026.</p><h2>What we collect</h2><p>'+SITE.name+' runs in your browser. Tool data such as scores, lists or settings is stored only on your device using local storage and is never sent to us. We do not ask for accounts or payment details.</p><h2>Cookies and advertising</h2><p>We use a cookie-consent choice stored on your device. This site is prepared for Google AdSense: if ads are enabled, Google and its partners may use cookies to serve and measure ads, including personalised ads where you consent. You can manage ad personalisation in your Google account settings and clear cookies in your browser at any time.</p><h2>Analytics and logs</h2><p>Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability.</p><h2>Your rights</h2><p>You can clear locally stored data in your browser settings at any time. For privacy questions, email <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a>.</p><h2>Recommended links disclosure</h2><p>Some recommended links may be affiliate links; we may earn a commission at no extra cost to you.</p></article>');return;}
- if(p==='/about'){page('About','<article class="card"><h1>About '+SITE.name+'</h1><p>'+SITE.name+' is a free, fast, mobile-friendly tool about '+SITE.topic+'. It needs no sign-up, works entirely in your browser, and keeps your data on your own device.</p><p>We publish practical guides on our <a href="/blog">blog</a> and keep the tool simple, accessible and honest about how results are calculated.</p><p>Questions or suggestions? Email <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a>.</p></article>');return;}
+ if(p==='/privacy'){page('Privacy Policy','<article class="card"><h1>Privacy Policy</h1><p>Last updated: 26 December 2026.</p><h2>What we collect</h2><p>'+SITE.name+' runs in your browser. Numbers you enter are processed on your device and never sent to us. Preferences are stored only locally. We do not ask for accounts or payment details.</p><h2>Cookies and advertising</h2><p>We use a cookie-consent choice stored on your device. This site is prepared for Google AdSense: if ads are enabled, Google and its partners may use cookies to serve and measure ads, including personalised ads where you consent. You can manage ad personalisation in your Google account settings and clear cookies in your browser at any time.</p><h2>Analytics and logs</h2><p>Our hosting provider may keep standard server logs (such as IP address and browser type) for security and reliability.</p><h2>Your rights</h2><p>You can clear locally stored data in your browser settings at any time. For privacy questions, email <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a>.</p><h2>Recommended links disclosure</h2><p>Some recommended links may be affiliate links; we may earn a commission at no extra cost to you.</p></article>');return;}
+ if(p==='/about'){page('About','<article class="card"><h1>About '+SITE.name+'</h1><p>'+SITE.name+' is a free, fast, mobile-friendly tool about '+SITE.topic+'. It needs no sign-up and works entirely in your browser.</p><p>We publish practical guides on our <a href="/blog">blog</a> with worked examples you can check against the calculator.</p><p>Questions or suggestions? Email <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a>.</p></article>');return;}
  if(p==='/contact'){page('Contact','<article class="card"><h1>Contact Us</h1><p>The fastest way to reach us is email: <a href="mailto:m.huzaifa1abid@gmail.com">m.huzaifa1abid@gmail.com</a>. We read every message and usually reply within a few working days.</p><form onsubmit="location.href=\'mailto:m.huzaifa1abid@gmail.com?subject=\'+encodeURIComponent(this.subject.value)+\'&body=\'+encodeURIComponent(this.message.value);return false"><label>Subject<input name="subject" required></label><label>Message<textarea name="message" rows="6" required></textarea></label><button class="btn" type="submit">Send via email</button></form></article>');return;}
  page('Page not found','<article class="card"><h1>Page not found</h1><p>Sorry, that page does not exist. <a href="/">Go to the tool</a> or read the <a href="/blog">blog</a>.</p></article>');
 }
