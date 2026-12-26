@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://cps-test-tool.vercel.app/sitemap.xml
+Sitemap: https://sig-figs-calculator-tool.vercel.app/sitemap.xml
